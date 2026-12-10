@@ -49,6 +49,10 @@ updates:
   - dependency-name: org.springframework.boot:spring-boot-starter-parent
     update-types:
     - version-update:semver-major
+  # Spring Content 4.x (and spring-versions 4.x) require Spring Boot 4: stay on 3.x here
+  - dependency-name: "it.intesys:spring-*"
+    update-types:
+    - version-update:semver-major
   - dependency-name: com.github.paulcwarren:spring-content-fs-boot-starter
     versions:
     - 1.2.1
