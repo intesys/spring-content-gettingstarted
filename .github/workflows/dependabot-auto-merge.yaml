@@ -6,27 +6,25 @@ permissions:
   pull-requests: write
 
 jobs:
-  autoapprove:
-    name: Auto Approve a PR by dependabot 
-    runs-on: ubuntu-latest 
-    steps:
-      - name: Auto approve
-        uses: hmarr/auto-approve-action@v2.0.0 
-        if: ${{ github.actor == 'dependabot[bot]' }}
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
   automerge:
     runs-on: ubuntu-latest
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    # Check the PR author, not github.actor: the actor is whoever triggered
+    # the latest event, e.g. someone who pushed a fix onto a Dependabot branch.
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     steps:
       - name: Dependabot metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v1.1.1
+        uses: dependabot/fetch-metadata@v3
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
-      - name: Enable auto-merge for Dependabot PRs
+      # Only patch and minor updates are approved and auto-merged. Auto-merge
+      # waits for the required "build" check of the "main" ruleset; major
+      # updates are left for a manual review.
+      - name: Approve and enable auto-merge for patch and minor updates
         if: ${{ steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor' }}
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
+          PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
