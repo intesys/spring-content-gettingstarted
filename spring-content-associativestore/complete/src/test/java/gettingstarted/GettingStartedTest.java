@@ -14,7 +14,7 @@ import java.io.OutputStream;
 import java.util.Optional;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -61,7 +61,7 @@ public class GettingStartedTest {
         		    .when()
         		        .post("/files/" + fid)
         		    .then()
-        		    	.statusCode(HttpStatus.SC_OK);
+        		    	.statusCode(HttpStatus.OK.value());
                 	    	
         	    	Optional<File> file = fileRepo.findById(fid);
 

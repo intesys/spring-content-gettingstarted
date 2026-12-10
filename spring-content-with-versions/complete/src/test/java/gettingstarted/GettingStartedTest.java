@@ -2,7 +2,7 @@ package gettingstarted;
 
 import com.github.paulcwarren.ginkgo4j.Ginkgo4jSpringRunner;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,7 +51,7 @@ public class GettingStartedTest {
 							.header("content-type", "application/hal+json")
 							.put("/files/" + file.getId() + "/lock")
 							.then()
-							.statusCode(HttpStatus.SC_OK);
+							.statusCode(HttpStatus.OK.value());
 
 					given()
 							.auth().with(SecurityMockMvcRequestPostProcessors.user("paul").password("warren"))
@@ -59,7 +59,7 @@ public class GettingStartedTest {
 							.body("{\"number\":\"1.1\",\"label\":\"some minor changes\"}".getBytes())
 							.put("/files/" + file.getId() + "/version")
 							.then()
-							.statusCode(HttpStatus.SC_OK);
+							.statusCode(HttpStatus.OK.value());
 
 					List<File> versionedFile = fileRepo.findAllVersionsLatest(File.class);
 					assertThat(versionedFile.size(), is(1));
@@ -74,7 +74,7 @@ public class GettingStartedTest {
 							.header("accept", "application/hal+json")
 							.delete("/files/" + versionedFile.get(0).getId() + "/lock")
 							.then()
-							.statusCode(HttpStatus.SC_OK);
+							.statusCode(HttpStatus.OK.value());
 				});
         	});
         });

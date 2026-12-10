@@ -2,7 +2,7 @@ package gettingstarted;
 
 import com.github.paulcwarren.ginkgo4j.Ginkgo4jSpringRunner;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,7 +60,7 @@ public class GettingStartedTest {
                                 .header("accept", "application/hal+json")
                             .get("/files/searchContent?queryString=Content")
                             .then()
-                                .statusCode(HttpStatus.SC_OK)
+                                .statusCode(HttpStatus.OK.value())
                                 .extract().body().asString();
                     },  eventuallyEval(allOf(
                                            not(containsString("/files/" + file1.getId())),
