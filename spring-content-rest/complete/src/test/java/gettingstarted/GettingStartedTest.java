@@ -3,7 +3,7 @@ package gettingstarted;
 import com.github.paulcwarren.ginkgo4j.Ginkgo4jSpringRunner;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.commons.io.IOUtils;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -56,7 +56,7 @@ public class GettingStartedTest {
         		    .when()
         		        .put("/files/" + fid + "/content")
         		    .then()
-        		    	.statusCode(HttpStatus.SC_CREATED);
+        		    	.statusCode(HttpStatus.CREATED.value());
 
         	    	Optional<File> file = fileRepo.findById(fid);
         	    	assertThat(IOUtils.toString(fileContentStore.getContent(file.get())), is("This is plain text content!"));

@@ -2,7 +2,7 @@ package gettingstarted;
 
 import com.github.paulcwarren.ginkgo4j.Ginkgo4jSpringRunner;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,7 +51,7 @@ public class GettingStartedTest {
                     .when()
                         .put("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_CREATED);
+                        .statusCode(HttpStatus.CREATED.value());
                 });
 
                 It("should not be possible for eric as a reader to associate content", () -> {
@@ -62,7 +62,7 @@ public class GettingStartedTest {
                     .when()
                         .put("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_FORBIDDEN);
+                        .statusCode(HttpStatus.FORBIDDEN.value());
                 });
 
                 It("should be possible for paul as an author to read content", () -> {
@@ -73,7 +73,7 @@ public class GettingStartedTest {
                             .when()
                             .put("/files/" + file.getId() + "/content")
                             .then()
-                            .statusCode(HttpStatus.SC_CREATED);
+                            .statusCode(HttpStatus.CREATED.value());
 
                     given()
                             .auth().with(SecurityMockMvcRequestPostProcessors.user("paul").password("warren").authorities(READER, AUTHOR))
@@ -81,7 +81,7 @@ public class GettingStartedTest {
                             .when()
                             .get("/files/" + file.getId() + "/content")
                             .then()
-                            .statusCode(HttpStatus.SC_OK);
+                            .statusCode(HttpStatus.OK.value());
                 });
 
                 It("should be possible for eric as a reader to read content", () -> {
@@ -92,7 +92,7 @@ public class GettingStartedTest {
                             .when()
                             .put("/files/" + file.getId() + "/content")
                             .then()
-                            .statusCode(HttpStatus.SC_CREATED);
+                            .statusCode(HttpStatus.CREATED.value());
 
                     given()
                             .auth().with(SecurityMockMvcRequestPostProcessors.user("eric").password("wimp").authorities(READER))
@@ -100,7 +100,7 @@ public class GettingStartedTest {
                             .when()
                             .get("/files/" + file.getId() + "/content")
                             .then()
-                            .statusCode(HttpStatus.SC_OK);
+                            .statusCode(HttpStatus.OK.value());
                 });
 
                 It("should be possible for paul as an author to remove content", () -> {
@@ -111,7 +111,7 @@ public class GettingStartedTest {
                     .when()
                         .put("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_CREATED);
+                        .statusCode(HttpStatus.CREATED.value());
 
                     given()
                         .auth().with(SecurityMockMvcRequestPostProcessors.user("paul").password("warren").authorities(READER, AUTHOR))
@@ -119,7 +119,7 @@ public class GettingStartedTest {
                     .when()
                         .delete("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_NO_CONTENT);
+                        .statusCode(HttpStatus.NO_CONTENT.value());
                 });
 
                 It("should not be possible for eric as a reader to remove content", () -> {
@@ -130,7 +130,7 @@ public class GettingStartedTest {
                     .when()
                         .put("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_CREATED);
+                        .statusCode(HttpStatus.CREATED.value());
 
                     given()
                         .auth().with(SecurityMockMvcRequestPostProcessors.user("eric").password("wimp").authorities(READER))
@@ -138,7 +138,7 @@ public class GettingStartedTest {
                     .when()
                         .delete("/files/" + file.getId() + "/content")
                     .then()
-                        .statusCode(HttpStatus.SC_FORBIDDEN);
+                        .statusCode(HttpStatus.FORBIDDEN.value());
                 });
             });
         });

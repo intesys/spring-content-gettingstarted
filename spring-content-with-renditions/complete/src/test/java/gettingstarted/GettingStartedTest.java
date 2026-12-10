@@ -14,7 +14,7 @@ import static org.hamcrest.CoreMatchers.nullValue;
 import java.io.ByteArrayInputStream;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,7 +57,7 @@ public class GettingStartedTest {
 						.header("accept", "image/jpeg")
 						.get("/files/" + file1.getId() + "/content")
 						.then()
-						.statusCode(HttpStatus.SC_OK)
+						.statusCode(HttpStatus.OK.value())
 						.assertThat().body(is(not(nullValue())));
 				});
         	});

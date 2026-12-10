@@ -3,7 +3,7 @@ package gettingstarted;
 import com.github.paulcwarren.ginkgo4j.Ginkgo4jSpringRunner;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.apache.commons.io.IOUtils;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.hamcrest.Matchers;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -50,7 +50,7 @@ public class GettingStartedTest {
 							.when()
 							.post("/files/" + f.getId() + "/content")
 							.then()
-							.statusCode(HttpStatus.SC_CREATED);
+							.statusCode(HttpStatus.CREATED.value());
 				});
 				It("should be stored encrypted", () -> {
 					Optional<File> fetched = repo.findById(f.getId());
@@ -65,7 +65,7 @@ public class GettingStartedTest {
 							.header("accept", "text/plain")
 							.get("/files/" + f.getId() + "/content")
 							.then()
-							.statusCode(HttpStatus.SC_OK)
+							.statusCode(HttpStatus.OK.value())
 							.assertThat()
 							.contentType(Matchers.startsWith("text/plain"))
 							.body(Matchers.equalTo("Hello Client-side encryption World!"));
@@ -77,7 +77,7 @@ public class GettingStartedTest {
 					given()
 							.delete("/files/" + f.getId() + "/content")
 							.then()
-							.statusCode(HttpStatus.SC_NO_CONTENT);
+							.statusCode(HttpStatus.NO_CONTENT.value());
 
 					f = repo.findById(f.getId()).get();
 					assertThat(f.getContentKey(), is(nullValue()));
