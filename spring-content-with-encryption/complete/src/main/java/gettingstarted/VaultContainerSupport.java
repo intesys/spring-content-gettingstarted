@@ -9,7 +9,7 @@ public class VaultContainerSupport {
     public static VaultContainer getVaultContainer() {
 
         if (vaultContainer == null) {
-            vaultContainer = new VaultContainer<>()
+            vaultContainer = new VaultContainer<>("hashicorp/vault:1.13")
                     .withVaultToken("root-token")
                     .withVaultPort(8200)
                     .withInitCommand("secrets enable transit");
